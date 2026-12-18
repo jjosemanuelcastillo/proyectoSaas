@@ -18,6 +18,10 @@
           {{ iniciales }}
         </div>
         <span class="text-sm font-medium text-slate-900">{{ user.name }}</span>
+        <button type="submit" (click)="cerrarSesion()"
+        class="h-10 cursor-pointer rounded-lg px-4 text-sm font-medium bg-red-800 text-white">
+        Cerrar sesión
+      </button>
       </div>
       }
     </nav>
@@ -82,7 +86,7 @@
         </div>
 
         <button type="button"
-          class="mt-4 h-[42px] cursor-pointer rounded-lg bg-indigo-600 text-sm font-medium text-white hover:bg-indigo-700">
+          class="mt-4 h-[42px] cursor-pointer rounded-lg bg-indigo-600 text-sm font-medium text-white hover:bg-indigo-700" (click)="detailNbussines(n.slug)">
           Reservar
         </button>
       </article>

@@ -4,15 +4,16 @@ import { Router } from '@angular/router';
 import { BusquedasService } from '../core/service/busquedas.service';
 import { Negocio } from '../core/models/negocio';
 import { JsonPipe } from '@angular/common';
+import { ɵInternalFormsSharedModule } from '@angular/forms';
 @Component({
   selector: 'app-inicio',
-  imports: [JsonPipe],
+  imports: [JsonPipe, ɵInternalFormsSharedModule],
   templateUrl: './inicio.component.html',
   styleUrl: './inicio.component.css',
 })
 export class InicioComponent implements OnInit {
   user: any = null;
-  negocios = signal<Negocio[]>([])
+  negocios = signal<Negocio[]>([]);
   ciudadBuscada = signal('');
   constructor(
     private authServcie: AuthService,
@@ -32,25 +33,25 @@ export class InicioComponent implements OnInit {
       },
     });
 
-    this.cargarNegocios('','');
+    this.cargarNegocios('', '');
   }
 
   buscar(evento: Event, texto: string, ciudad: string): void {
-  evento.preventDefault();
-  this.cargarNegocios(texto, ciudad);
-}
+    evento.preventDefault();
+    this.cargarNegocios(texto, ciudad);
+  }
   private cargarNegocios(texto: string, ciudad: string): void {
-  this.negocio.busquedaCiudad(texto, ciudad).subscribe({
-    next: (res) => {
-      this.negocios.set(res);
-      this.ciudadBuscada.set(ciudad.trim());
-    },
-    error: (err) => {
-      console.log(err);
-      this.negocios.set([]);
-    },
-  });
-}
+    this.negocio.busquedaCiudad(texto, ciudad).subscribe({
+      next: (res) => {
+        this.negocios.set(res);
+        this.ciudadBuscada.set(ciudad.trim());
+      },
+      error: (err) => {
+        console.log(err);
+        this.negocios.set([]);
+      },
+    });
+  }
 
   get iniciales(): string {
     if (!this.user?.name) return '';
@@ -64,12 +65,21 @@ export class InicioComponent implements OnInit {
   }
 
   inicialesNegocio(nombre: string): string {
-  return nombre
-    .trim()
-    .split(/\s+/)
-    .slice(0, 2)
-    .map((p) => p[0])
-    .join('')
-    .toUpperCase();
-}
+    return nombre
+      .trim()
+      .split(/\s+/)
+      .slice(0, 2)
+      .map((p) => p[0])
+      .join('')
+      .toUpperCase();
+  }
+
+  cerrarSesion(){
+
+  }
+
+  detailNbussines(slug: string){
+
+    this.router.navigate([`/negocio/${slug}`])
+  }
 }
